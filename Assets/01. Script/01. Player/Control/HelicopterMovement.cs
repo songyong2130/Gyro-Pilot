@@ -8,7 +8,7 @@ public class HelicopterMovement : MonoBehaviour
     [SerializeField] private float heightSpeed = 10f;
 
     private Vector2 moveInput;
-    private float heightInput;
+    private Vector2 heightInput;
 
     public void OnMove(InputAction.CallbackContext ctx)
     {
@@ -16,7 +16,8 @@ public class HelicopterMovement : MonoBehaviour
     }
     public void OnHeight(InputAction.CallbackContext ctx)
     {
-        heightInput = ctx.ReadValue<float>();
+        heightInput = ctx.ReadValue<Vector2>();
+        Debug.Log($"Height Input: {heightInput}");
     }
     private void Update()
     {
@@ -26,15 +27,13 @@ public class HelicopterMovement : MonoBehaviour
     private void Move()
     {
         Vector3 forward = camera.forward;
-        Vector3 right = camera.right;
 
         forward.y = 0f;
-        right.y = 0f;
 
         forward.Normalize();
-        right.Normalize();
 
-        Vector3 direction = forward * moveInput.y + right * moveInput.x;
+        Vector3 direction = forward * moveInput.y;
+
 
         direction = Vector3.ClampMagnitude(direction, 1f);
 
@@ -42,6 +41,6 @@ public class HelicopterMovement : MonoBehaviour
     }
     private void ControlHeight()
     {
-        transform.position += Vector3.up * heightInput * heightSpeed * Time.deltaTime;
+        transform.position += Vector3.up * heightInput.y * heightSpeed * Time.deltaTime;
     }
 }

@@ -25,9 +25,7 @@ namespace _02_Scripts.Player.Camera {
 
         private void Update()
         {
-            Debug.Log($"canDual={canDual}");
             if (!canDual) return;
-            Debug.Log($"calibrated: {processor.IsCalibrated}");
 
             int result = NativeManager.GyroscopeRead(
                 out float x, out float y, out float z);
@@ -35,13 +33,12 @@ namespace _02_Scripts.Player.Camera {
             if (result != NativeManager.success) return;
 
             Vector3 gyro = new Vector3(-x, y, z);
-            Debug.Log($"read={result}/{NativeManager.success}, calibrated={processor.IsCalibrated}, frame={Time.frameCount}");
 
             bool ready = processor.Process(gyro, Time.deltaTime);   // ← 이 줄이 빠져 있었음
             if (!ready) return;
 
             Vector3 angle = processor.CurrentAngle; // 누적이 아닌 프레임당 변화량
-            float yaw = angle.y;
+            float yaw = -angle.y;
             float pitch  = Mathf.Clamp(angle.x, -85f, 85f);
 
             camera.localRotation =

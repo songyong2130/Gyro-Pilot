@@ -100,7 +100,7 @@
                     "name": "Height",
                     "type": "Value",
                     "id": "805be0dd-5c5a-47eb-ae73-19f01f35da2d",
-                    "expectedControlType": "Axis",
+                    "expectedControlType": "Vector2",
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": true,
@@ -496,7 +496,7 @@
                 {
                     "name": "",
                     "id": "be978a0a-cafc-4bb2-8ec5-1bd26f84155c",
-                    "path": "<DualSenseGamepadHID>/rightStick/up",
+                    "path": "<DualSenseGamepadHID>/rightStick",
                     "interactions": "",
                     "processors": "",
                     "groups": ";Gamepad",
