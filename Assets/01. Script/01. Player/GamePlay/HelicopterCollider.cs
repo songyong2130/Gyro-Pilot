@@ -1,13 +1,17 @@
 using UnityEngine;
 
-public class HelicopterCollider : MonoBehaviour
+namespace _02_Scripts.Player.GamePlay
 {
-    private void OnTriggerEnter(Collider other)
+    public class HelicopterCollider : MonoBehaviour
     {
-        if (other.gameObject.CompareTag("Ground") ||
-            other.gameObject.CompareTag("Obstacle"))
+        private void OnCollisionEnter(Collision collision)
         {
-            Debug.Log("game Over");
+            Debug.Log($"충돌 발생: {collision.gameObject.name}");
+            if (collision.gameObject.CompareTag("Ground") ||
+                collision.gameObject.CompareTag("Obstacle"))
+            {
+                Debug.Log("game Over");
+            }
         }
     }
 }
