@@ -1,7 +1,4 @@
-using UnityEditor.PackageManager.UI;
 using UnityEngine;
-
-
 namespace _02_Scripts.Player.Correction
 {
     /// <summary> 초기 바이어스를 측정 로직 (기본 클래스) </summary>
@@ -11,7 +8,6 @@ namespace _02_Scripts.Player.Correction
 
         private Vector3 sampleSum;
         private int sampleCount;
-
         public Vector3 Bias {get; private set;}
         public bool IsCalibrated {get; private set;}
 
@@ -29,15 +25,17 @@ namespace _02_Scripts.Player.Correction
         }
         public bool AddSample(Vector3 rawData)
         {
+            Debug.Log($"sample {sampleCount + 1}/{targetSample}");
             if (IsCalibrated) return false;
 
             sampleSum += rawData;
             sampleCount++;
 
             if (sampleCount < targetSample) return false;
-            
+
             Bias = sampleSum / sampleCount;
             IsCalibrated = true;
+            Debug.Log($"Calibration done. Bias={Bias}");
 
             return true;
         }

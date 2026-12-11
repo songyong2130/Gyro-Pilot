@@ -13,14 +13,14 @@ public class NativePluginTest : MonoBehaviour
     }
     private void Update()
     {
-        int result = NativeManager.GyroscopeRead(
-            out float x,
-            out float y,
-            out float z
-        );
+        // int result = NativeManager.GyroscopeRead(
+        //     out float x,
+        //     out float y,
+        //     out float z
+        // );
 
-        gyro = new Vector3(x, y, z);
-        Debug.Log($"X: {x}, Y: {y}, Z: {z}");
+        // gyro = new Vector3(x, y, z);
+        // Debug.Log($"X: {x}, Y: {y}, Z: {z}");
     }
     private void OnDestroy()
     {

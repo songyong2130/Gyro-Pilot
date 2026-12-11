@@ -27,7 +27,8 @@ namespace _02_Scripts.Player.Correction
 
         private float ApplyDeadZone(float value)
         {
-            return Mathf.Abs(value) < deadZone ? 0f : value;
+            float abs = Mathf.Abs(value);
+            return abs < deadZone ? 0f : Mathf.Sign(value) * (abs - deadZone);
         }
     }
 }

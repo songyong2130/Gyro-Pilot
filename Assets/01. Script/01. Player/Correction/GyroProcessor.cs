@@ -1,5 +1,4 @@
 using UnityEngine;
-using _02_Scripts.Player.Correction;
 namespace _02_Scripts.Player.Correction {
     public class GyroProcessor
     {
@@ -8,7 +7,7 @@ namespace _02_Scripts.Player.Correction {
         private readonly GyroIntergration integrator;
 
         public bool IsCalibrated => calibrator.IsCalibrated;
-
+        public Vector3 Bias => calibrator.Bias;
         public Vector3 CurrentAngle => integrator.Angle;
 
         public GyroProcessor(
@@ -42,7 +41,6 @@ namespace _02_Scripts.Player.Correction {
 
             return true;
         }
-
         public void Reset()
         {
             calibrator.StartCalibration();
