@@ -4,14 +4,25 @@ using UnityEngine;
 public class GyroCamera : MonoBehaviour
 {
     [SerializeField] private Transform camera;
+    private bool canDual;
 
     private void Awake()
     {
-        NativeManager.GyroscopeStart();
+        int scan = NativeManager.Scan();
+        if (scan != NativeManager.success) return;
+
+        int gyro = NativeManager.GyroscopeStart();
+        if (scan != NativeManager.success) return;
+
+        canDual = true;
     }
     private void Update()
     {
-        NativeManager.GyroscopeRead(out float x, out float y, out float z);
+        if (!canDual) return;
+
+        int result = NativeManager.GyroscopeRead(out float x, out float y, out float z);
+
+        if (result != NativeManager.success) return;
 
         Vector3 gyro = new Vector3(x,y,z);
 
@@ -21,5 +32,6 @@ public class GyroCamera : MonoBehaviour
     private void OnDisable()
     {
         NativeManager.GyroscopeEnd();
+        canDual = false;
     }
 }
