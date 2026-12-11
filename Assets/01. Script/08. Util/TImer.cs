@@ -1,9 +1,9 @@
+using TMPro;
 using UnityEngine;
 namespace _02_Scripts.Util {
-    public class TImer : MonoBehaviour
+    public class GameTimer : MonoBehaviour
     {
         [SerializeField] private TMP_Text timerText;
-
         private float elapsedTime;
         private float updateInterval = 0.1f;
         private float nextUpdateTime;

@@ -1,16 +1,17 @@
+using _02_Scripts.UI;
 using UnityEngine;
 
 namespace _02_Scripts.Player.GamePlay
 {
     public class HelicopterCollider : MonoBehaviour
     {
+        [SerializeField] private GameOverUI UI;
         private void OnCollisionEnter(Collision collision)
         {
-            Debug.Log($"충돌 발생: {collision.gameObject.name}");
             if (collision.gameObject.CompareTag("Ground") ||
                 collision.gameObject.CompareTag("Obstacle"))
             {
-                Debug.Log("game Over");
+                UI.GameOver();
             }
         }
     }
